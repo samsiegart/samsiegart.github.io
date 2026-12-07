@@ -9,10 +9,10 @@
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://samsiegart.com/">
+  <meta property="og:url" content="https://samsiegart.dev/">
   <meta property="og:title" content="Sam Siegart · Software Engineer">
   <meta property="og:description" content="Full-stack software engineer focused on agentic AI products and delightful user experiences.">
-  <meta property="og:image" content="https://samsiegart.com/og.png">
+  <meta property="og:image" content="https://samsiegart.dev/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Sam Siegart, Software Engineer, above a glass of lemonade with ice and lemon slices">
@@ -333,6 +333,34 @@
         '<path d="M24.5 16 Q27 16 27 19 Q27 22 24 22" fill="none" stroke="#3a3f46" stroke-width="1.6"/>' +
         '<circle cx="7.5" cy="6" r="1" fill="#e8504a"/>'
     };
+    // favicon: a glass of the current drink
+    const FAV = {
+      lemonade: { top: "#fff296", bot: "#f2be22", garnish: "lemon" },
+      tea:      { top: "#e0943f", bot: "#6e320b", garnish: "mint" },
+      water:    { top: "#d4efff", bot: "#3f92d6", garnish: "straw", straw: "#2f9be0" },
+      coffee:   { top: "#a8744c", bot: "#2e190d", garnish: "straw", straw: "#e24b43", cream: "#f2e2c8" }
+    };
+    function favSvg(name) {
+      const d = FAV[name];
+      let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
+        '<defs><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + d.top + '"/><stop offset="1" stop-color="' + d.bot + '"/></linearGradient></defs>';
+      if (d.garnish === "straw") s += '<path d="M20.5 1.2 L17.2 24" stroke="' + d.straw + '" stroke-width="2.2" stroke-linecap="round"/>';
+      s += '<path d="M6.3 4 L25.7 4 L23.7 27.1 Q23.5 29 21.6 29 L10.4 29 Q8.5 29 8.3 27.1 Z" fill="rgba(240,248,255,0.7)" stroke="#5b6876" stroke-width="1.6" stroke-linejoin="round"/>';
+      s += '<path d="M7.6 11 L24.4 11 L22.9 27 Q22.75 28.2 21.5 28.2 L10.5 28.2 Q9.25 28.2 9.1 27 Z" fill="url(#l)" fill-opacity="0.95"/>';
+      if (d.cream) s += '<path d="M7.6 11 L24.4 11 L24.2 13.6 Q20 12.6 16 13.8 Q12 14.8 7.8 13.6 Z" fill="' + d.cream + '"/>';
+      s += '<rect x="9.6" y="8.8" width="6.4" height="6.4" rx="1.3" fill="rgba(255,255,255,0.8)" stroke="#fff" stroke-width="0.6" transform="rotate(-12 12.8 12)"/>' +
+           '<rect x="16.4" y="12.6" width="5.6" height="5.6" rx="1.2" fill="rgba(255,255,255,0.55)" transform="rotate(14 19.2 15.4)"/>' +
+           '<path d="M9 6.5 L10.3 25.5" stroke="#fff" stroke-opacity="0.85" stroke-width="1.3" stroke-linecap="round"/>';
+      if (d.garnish === "lemon") {
+        s += '<circle cx="24.2" cy="6.2" r="5.2" fill="#e8b400"/><circle cx="24.2" cy="6.2" r="4.1" fill="#fff6c4"/><circle cx="24.2" cy="6.2" r="3.4" fill="#ffd93a"/>' +
+          '<path d="M24.2 2.8 V9.6 M20.8 6.2 H27.6 M21.8 3.8 L26.6 8.6 M26.6 3.8 L21.8 8.6" stroke="#fff6c4" stroke-width="0.7"/>';
+      }
+      if (d.garnish === "mint") {
+        s += '<path d="M22 9 Q19.5 3.5 23.5 1.5 Q25.5 5.5 22 9 Z" fill="#3fae4f"/><path d="M22.4 9 Q26 4.2 29.8 6.2 Q27.6 10.2 22.4 9 Z" fill="#5cc46a"/>' +
+          '<path d="M22 9 L23.2 3.4 M22.4 9 L28 6.8" stroke="#2c8a3b" stroke-width="0.5"/>';
+      }
+      return s + '</svg>';
+    }
     function glassIcon(name) {
       return '<svg viewBox="0 0 32 32" aria-hidden="true">' + ICON_SVG[name] + '</svg>';
     }
@@ -395,7 +423,7 @@
       document.querySelectorAll(".drink-menu button").forEach(b =>
         b.setAttribute("aria-checked", String(b.dataset.drink === name)));
       const fav = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
-      if (fav) fav.href = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' + ICON_SVG[name] + '</svg>');
+      if (fav) fav.href = "data:image/svg+xml," + encodeURIComponent(favSvg(name));
       drinkBtn.innerHTML = glassIcon(name) +
         '<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       try { localStorage.setItem("drink", name); } catch (e) {}
