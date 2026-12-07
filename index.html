@@ -1,280 +1,782 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Sam Siegart</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Abel"/>
+  <meta charset="utf-8">
+  <title>Sam Siegart · Software Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sam Siegart, software engineer.">
+  <meta name="theme-color" content="#fff6dc">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-
-    html {
-      background-color: #006;
+    /*
+      VOICE   light, playful, confident; a personal page, not a resume
+      IDEA    the screen is a tall glass: the drink is the base, the name sits in the air above it
+      PICTURE live liquid with floating ice and garnish, filling the lower ~40%
+      COLOUR  each drink sets the palette (lemonade, iced tea, water, coffee)
+      TYPE    Inter, big tight name, quiet supporting lines
+      LAYOUT  type block centred in the space above the waterline; drink picker as a small glass pill
+    */
+    :root {
+      --bg: #fff8e6;
+      --ink: #3a2c05;
+      --muted: #7a6328;
+      --accent: #c98a00;
+      --sel: #ffe98a;
+      --chip: rgba(255, 255, 255, 0.55);
+      --rest: 60vh;
     }
+
+    * { box-sizing: border-box; min-width: 0; }
 
     html, body {
       margin: 0;
-      padding: 0;
       height: 100%;
-      font-family: "Abel",Abel,sans-serif;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.6s ease, color 0.6s ease;
     }
 
-    .container {
-      position: absolute;
-      height: 100%;
-      width: 100%;
-      padding: 0;
-      margin: 0;
-      top: 0;
-    }
-
-    .card {
-      margin: 0;
-      position: relative;
-      top: 15%;
-      width: 400px;
-      max-width: 90%;
-      text-align: center;
-      margin: auto;
-      background: rgba(15,15,30,0.75);
-      color: #dddddd;
-      border-style: solid;
-      border-width: 1px;
-      border-color: #3333ff;
-    }
-
-    .title {
-      position: relative;
-      margin: 0.7em;
-      font-size: 3em;
-    }
-
-    .subtitles {
-      margin-bottom: 10px;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .bottombar {
-      padding: 0;
-      position: relative;
-      top: 25%;
-      width: 800px;
-      max-width: 80%;
-      margin: auto;
-      margin-bottom: 30px;
-    }
-
-    .subtitle {
-      position: relative;
-      padding-bottom: 15px;
-      font-size: 1em;
-    }
-
-    .flex-container {
-      list-style: none;
-      display: -webkit-box;
-      display: -moz-box;
-      display: -ms-flexbox;
-      display: -webkit-flex;
-      display: flex;
-      -webkit-flex-flow: row wrap;
-      justify-content: space-around;
-      padding-left: 0px;
-      margin: auto;
-    }
-
-    .flex-item {
-      width: 150px;
-      height: 45px;
-      background: rgba(15,15,30,0.4);
-      line-height: 45px;
-      text-align: center;
-      color: #dddddd;
-      font-weight: bold;
-      font-size: 1.25em;
-      border-style: solid;
-      border-width: 1px;
-      border-color: #3333ff;
-      margin: 8px;
-    }
-
-    .red-hover:hover {
-      background: #a00;
-    }
-
-    .green-hover:hover {
-      background: #0a0;
-    }
-
-    .yellow-hover:hover {
-      background: #aa0;
-    }
-
-    .purple-hover:hover {
-      background: #a0a;
-    }
-
-    path {
-      stroke: #3333ff;
-    }
-
-    svg {
+    #scene {
       position: fixed;
-      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      touch-action: none;
     }
 
-    #shopify,
-    #amazon,
-    #buffalo,
-    #google {
-      color: #acacff;
+    .hero {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: var(--rest);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 24px 40px;
+      text-align: center;
+      pointer-events: none;
     }
 
-    .q0-9 {
-      fill: #006;
+    .hero > * { pointer-events: auto; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 10vw, 6.75rem);
+      font-weight: 700;
+      letter-spacing: -0.055em;
+      line-height: 0.95;
+      text-wrap: balance;
     }
 
-    .q1-9 {
-      fill: #006;
+    .role {
+      margin: 18px 0 0;
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      font-weight: 500;
+      color: var(--accent);
+      transition: color 0.6s ease;
     }
 
-    @media only screen and (max-width: 419px) {
-      .bottombar {
-        top: 8%;
-      }
+    .meta {
+      margin: 10px 0 0;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--muted);
+      transition: color 0.6s ease;
+    }
 
-      .card {
-        top: 5%;
-      }
+    .meta a { color: var(--ink); text-decoration: none; font-weight: 500; }
+    .meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-      .title {
-        margin: 0.5em;
-      }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      background: var(--chip);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 6px 18px -10px rgba(60, 40, 0, 0.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.15s ease, background 0.3s ease;
+    }
+
+    .links a:hover, .links a:focus-visible {
+      background: rgba(255, 255, 255, 0.92);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .links a:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+
+    /* drink picker: icon-only dropdown */
+    .drinks {
+      position: fixed;
+      z-index: 2;
+      top: 16px;
+      right: 16px;
+    }
+
+    .drink-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 48px;
+      padding: 0 10px 0 9px;
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 #fff inset, 0 8px 22px -12px rgba(40, 30, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.25s ease;
+    }
+
+    .drink-btn:hover { background: rgba(255, 255, 255, 0.85); }
+    .drink-btn:active { transform: scale(0.95); }
+    .drink-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .drink-menu button:focus-visible { outline: none; background: rgba(255, 255, 255, 0.95); }
+    .drink-btn svg, .drink-menu svg { width: 30px; height: 30px; display: block; }
+    .drink-btn .caret { width: 12px; height: 12px; opacity: 0.7; transition: transform 0.2s ease; }
+    .drinks.open .drink-btn .caret { transform: rotate(180deg); }
+
+    .drink-menu {
+      position: absolute;
+      top: 56px;
+      right: 0;
+      display: grid;
+      gap: 4px;
+      padding: 6px;
+      margin: 0;
+      list-style: none;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px -16px rgba(40, 30, 0, 0.45);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.96);
+      transform-origin: top right;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .drinks.open .drink-menu { opacity: 1; transform: none; pointer-events: auto; }
+
+    .drink-menu button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .drink-menu button:hover { background: rgba(255, 255, 255, 0.9); transform: scale(1.06); }
+    .drink-menu button[aria-checked="true"] { background: var(--sel); }
+    .drink-menu button[aria-checked="true"]:hover { background: var(--sel); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 40px 20px 28px; }
+      .meta { font-size: 0.95rem; }
+      .links { gap: 6px; margin-top: 24px; flex-wrap: nowrap; }
+      .links a { padding: 0 12px; font-size: 0.85rem; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <div class="title">Sam Siegart</div>
-      <div class="subtitles">
-        <div class="subtitle">
-          Software Engineer @ <a href="https://google.com" target="_blank" id="google">Google
-        </div>
-        <div class="subtitle">
-          <a href="https://www.buffalo.edu/" target="_blank" id="buffalo">SUNY Buffalo</a> Comp Sci & Math '17
-        </div>
-        <div class="subtitle">
-          Previously <a href="https://shopify.com" target="_blank" id="shopify">Shopify</a>,
-          <a href="https://www.lab126.com/" target="_blank" id="amazon">Amazon</a>
-        </div>
-      </div>
-    </div>
-    <div class="bottombar">
-      <ul class="flex-container">
-        <a href="sam_siegart_resume_july_2021.pdf" target="_blank"><li class="flex-item red-hover">Resume</li></a>
-        <a href="http://linkedin.com/in/samsiegart" target="_blank"><li class="flex-item green-hover">LinkedIn</li></a>
-        <a href="http://github.com/samsiegart" target="_blank"><li class="flex-item yellow-hover">GitHub</li></a>
-        <a href="mailto:srsiegar@buffalo.edu"><li class="flex-item purple-hover">Contact</li></a>
-      </ul>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="hero">
+    <h1>Sam Siegart</h1>
+    <p class="role">Software Engineer</p>
+    <p class="meta">
+      Currently at <a href="https://agoric.com" target="_blank" rel="noopener">Agoric</a>.
+      Previously <a href="https://google.com" target="_blank" rel="noopener">Google</a>,
+      <a href="https://www.lab126.com/" target="_blank" rel="noopener">Amazon</a> and
+      <a href="https://shopify.com" target="_blank" rel="noopener">Shopify</a>.
+    </p>
+    <nav class="links">
+      <a href="sam_siegart_resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://linkedin.com/in/samsiegart" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/samsiegart" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:samsiegart@gmail.com">Email</a>
+    </nav>
+  </header>
+
+  <div class="drinks">
+    <button type="button" class="drink-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Choose a drink"></button>
+    <div class="drink-menu" role="menu" aria-label="Drinks">
+      <button type="button" role="menuitemradio" data-drink="lemonade" aria-label="Lemonade" title="Lemonade"></button>
+      <button type="button" role="menuitemradio" data-drink="tea" aria-label="Iced tea" title="Iced tea"></button>
+      <button type="button" role="menuitemradio" data-drink="water" aria-label="Water" title="Water"></button>
+      <button type="button" role="menuitemradio" data-drink="coffee" aria-label="Coffee" title="Coffee"></button>
     </div>
   </div>
-</body>
-<script src="https://d3js.org/d3.v3.min.js"></script>
-<script>
-  var width = document.body.offsetWidth,
-      height = document.body.scrollHeight;
 
-  var vertices = d3.range(35).map(function(d) {
-    return [Math.random() * width, Math.random() * height,
-            Math.random() * 1.5, Math.random() * 1.5];
-  });
-
-  var voronoi = d3.geom.voronoi()
-      .clipExtent([[0, 0], [width, height]]);
-
-  var svg = d3.select(".container").insert("svg", ".card")
-      .attr("width", width)
-      .attr("height", height)
-      .attr("id", "voron");
-
-  var path = svg.append("g").selectAll("path");
-
-  function translate() {
-    for(var i = 0; i < 35; i = i + 1){
-      vertices[i][0] = vertices[i][0] + vertices[i][2];
-      vertices[i][1] = vertices[i][1] + vertices[i][3];
-      if(vertices[i][0] >= width - 1.6){
-          vertices[i][0] = width - 1.6;
-          vertices[i][2] = vertices[i][2] * -1;
-      } else if(vertices[i][0] <= 1.6) {
-          vertices[i][0] = 1.6;
-          vertices[i][2] = vertices[i][2] * -1;
+  <script>
+  {
+    /* ---------- drinks ---------- */
+    const DRINKS = {
+      lemonade: {
+        css: { bg: "#fff8e6", ink: "#3a2c05", muted: "#7a6328", accent: "#c98a00", sel: "#ffe98a", theme: "#fff6dc" },
+        air: [[255, 249, 232], [255, 253, 246]],
+        liquid: [[255, 242, 150, 0.72], [255, 226, 100, 0.82], [244, 196, 48, 0.93]],
+        mix: ["ice", "lemon", "ice", "ice", "lemon", "mint", "ice", "lemon"],
+        fizz: 0.12
+      },
+      tea: {
+        css: { bg: "#fbf1e4", ink: "#2e1a0a", muted: "#7a5434", accent: "#a4561a", sel: "#f3d2ad", theme: "#f8ead8" },
+        air: [[252, 243, 230], [255, 250, 243]],
+        liquid: [[214, 140, 60, 0.7], [176, 96, 30, 0.82], [112, 52, 12, 0.94]],
+        mix: ["ice", "lemon", "ice", "ice", "mint", "ice", "lemon", "ice"],
+        fizz: 0.02
+      },
+      water: {
+        css: { bg: "#f2f9fd", ink: "#0e2c44", muted: "#4a6d86", accent: "#1f7fc0", sel: "#cfe8fa", theme: "#eaf5fc" },
+        air: [[240, 248, 253], [250, 253, 255]],
+        liquid: [[200, 234, 252, 0.5], [140, 200, 240, 0.62], [70, 150, 215, 0.78]],
+        mix: ["ice", "ice", "cucumber", "ice", "ice", "lemon", "ice", "cucumber"],
+        fizz: 0.06
+      },
+      coffee: {
+        css: { bg: "#f6efe8", ink: "#2a1a10", muted: "#7b604c", accent: "#8a5a35", sel: "#e6d3c0", theme: "#f1e7dd" },
+        air: [[246, 239, 232], [252, 248, 244]],
+        liquid: [[196, 150, 110, 0.85], [110, 66, 38, 0.92], [48, 26, 14, 0.97]],
+        mix: ["ice", "ice", "ice", "ice", "ice", "ice", "ice", "ice"],
+        fizz: 0.01
       }
-      if(vertices[i][1] >= height - 1.6){
-          vertices[i][1] = height - 1.6;
-          vertices[i][3] = vertices[i][3] * -1;
-      } else if(vertices[i][1] <= 1.6) {
-          vertices[i][1] = 1.6;
-          vertices[i][3] = vertices[i][3] * -1;
+    };
+
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const root = document.documentElement;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const picker = document.querySelector(".drinks");
+    const drinkBtn = picker.querySelector(".drink-btn");
+
+    // drink icons (static markup, no user data)
+    const ICON_SVG = {
+      lemonade:
+        '<circle cx="16" cy="16" r="13" fill="#f2c200"/>' +
+        '<circle cx="16" cy="16" r="11.2" fill="#fff7d0"/>' +
+        [0,1,2,3,4,5,6,7].map(k => {
+          const a0 = k / 8 * Math.PI * 2 + 0.09, a1 = (k + 1) / 8 * Math.PI * 2 - 0.09, r = 9.8;
+          const p = (a, rr) => (16 + Math.cos(a) * rr).toFixed(2) + " " + (16 + Math.sin(a) * rr).toFixed(2);
+          return '<path d="M' + p((a0 + a1) / 2, 1.4) + ' L' + p(a0, r) + ' A' + r + ' ' + r + ' 0 0 1 ' + p(a1, r) + ' Z" fill="#ffd93a"/>';
+        }).join("") +
+        '<circle cx="11.5" cy="11" r="3" fill="rgba(255,255,255,0.45)"/>',
+      tea:
+        '<path d="M22 11 Q28 11 28 16.5 Q28 22 22 22" fill="none" stroke="#8a8f96" stroke-width="2.4"/>' +
+        '<path d="M7 6 L24 6 L23 27 Q23 29 21 29 L10 29 Q8 29 8 27 L7.2 10 L4.5 8 Z" fill="rgba(235,245,250,0.9)" stroke="#8a8f96" stroke-width="1.3" stroke-linejoin="round"/>' +
+        '<path d="M7.6 13 L23.6 13 L23 27 Q23 28.2 21 28.2 L10 28.2 Q8.8 28.2 8.8 27 Z" fill="url(#teaG)"/>' +
+        '<rect x="10.5" y="15" width="5" height="5" rx="1.1" fill="rgba(255,255,255,0.7)" transform="rotate(-10 13 17.5)"/>' +
+        '<rect x="15.5" y="19" width="4.6" height="4.6" rx="1.1" fill="rgba(255,255,255,0.6)" transform="rotate(14 17.8 21.3)"/>' +
+        '<circle cx="19.5" cy="15.5" r="2.6" fill="#f2c200"/><circle cx="19.5" cy="15.5" r="1.8" fill="#fff3a0"/>' +
+        '<path d="M10 8.5 L10.8 25" stroke="rgba(255,255,255,0.95)" stroke-width="1.2" stroke-linecap="round"/>' +
+        '<defs><linearGradient id="teaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98c3c"/><stop offset="1" stop-color="#7a3a10"/></linearGradient></defs>',
+      water:
+        '<defs><linearGradient id="dropG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset="1" stop-color="#1f86d6"/></linearGradient></defs>' +
+        '<path d="M16 3 C16 3 6.5 14 6.5 20 A9.5 9.5 0 0 0 25.5 20 C25.5 14 16 3 16 3 Z" fill="url(#dropG)"/>' +
+        '<path d="M11.2 19.5 Q11.4 15.5 14.2 12" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2" stroke-linecap="round"/>',
+      coffee:
+        '<rect x="5" y="3" width="22" height="6" rx="2" fill="#3a3f46"/>' +
+        '<rect x="5" y="9" width="5" height="17" fill="#2d3238"/>' +
+        '<rect x="3.5" y="26" width="25" height="3.5" rx="1.5" fill="#3a3f46"/>' +
+        '<path d="M15.5 9 L19.5 9 L18.6 11 L16.4 11 Z" fill="#555c64"/>' +
+        '<path d="M17.5 11.5 L17.5 13.5" stroke="#5a3420" stroke-width="1.2" stroke-linecap="round"/>' +
+        '<path d="M11.5 14 L24.5 14 L23.6 25 Q23.4 26 22.4 26 L13.6 26 Q12.6 26 12.4 25 Z" fill="rgba(235,245,250,0.85)" stroke="#8a8f96" stroke-width="1"/>' +
+        '<path d="M12 18 L24 18 L23.6 25 Q23.4 25.6 22.4 25.6 L13.6 25.6 Q12.6 25.6 12.4 25 Z" fill="#5a3420"/>' +
+        '<path d="M24.5 16 Q27 16 27 19 Q27 22 24 22" fill="none" stroke="#3a3f46" stroke-width="1.6"/>' +
+        '<circle cx="7.5" cy="6" r="1" fill="#e8504a"/>'
+    };
+    function glassIcon(name) {
+      return '<svg viewBox="0 0 32 32" aria-hidden="true">' + ICON_SVG[name] + '</svg>';
+    }
+
+    let W, H, dpr, restY, cols, spacing, h, v;
+    let bodies = [], bubbles = [];
+    let drink = "lemonade";
+    // current (lerped) colours
+    let air = DRINKS.lemonade.air.map(c => c.slice());
+    let liquid = DRINKS.lemonade.liquid.map(c => c.slice());
+    const G = 1400, ICE = 0.8, DT = 1 / 120, K = 5, SWELL = 160;
+    let t = 0;
+    const pointer = { x: -1, y: -1, px: -1, py: -1, grab: null };
+
+    function layout() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      restY = Math.round(H * (W < 600 ? 0.64 : 0.6));
+      root.style.setProperty("--rest", restY + "px");
+      spacing = W < 600 ? 6 : 8;
+      cols = Math.ceil(W / spacing) + 1;
+      h = new Float32Array(cols);
+      v = new Float32Array(cols);
+    }
+
+    function pour() {
+      const mix = DRINKS[drink].mix;
+      const base = Math.max(44, Math.min(92, Math.min(W, H) * 0.095));
+      const n = Math.max(9, Math.round(W / base * 1.6));
+      const perRow = Math.max(1, Math.floor(W / (base * 1.15)));
+      bodies = [];
+      for (let i = 0; i < n; i++) {
+        const kind = mix[i % mix.length];
+        const round = kind === "lemon" || kind === "cucumber";
+        const s = base * (round ? 1.05 : kind === "mint" ? 0.7 : 0.8 + Math.random() * 0.4);
+        const row = Math.floor(i / perRow), col = i % perRow;
+        bodies.push({
+          kind, s, gx: 0, gy: 0,
+          x: (col + 0.5) * (W / perRow) + (Math.random() - 0.5) * base * 0.3,
+          y: -base * (1 + row * 1.3) - Math.random() * base,
+          a: (Math.random() - 0.5) * 1.2,
+          vx: (Math.random() - 0.5) * 40, vy: 200, w: (Math.random() - 0.5) * 2
+        });
+      }
+      bubbles = [];
+    }
+
+    function setDrink(name, instant) {
+      if (!DRINKS[name]) name = "lemonade";
+      drink = name;
+      const c = DRINKS[name].css;
+      root.style.setProperty("--bg", c.bg);
+      root.style.setProperty("--ink", c.ink);
+      root.style.setProperty("--muted", c.muted);
+      root.style.setProperty("--accent", c.accent);
+      root.style.setProperty("--sel", c.sel);
+      if (themeMeta) themeMeta.setAttribute("content", c.theme);
+      document.querySelectorAll(".drink-menu button").forEach(b =>
+        b.setAttribute("aria-checked", String(b.dataset.drink === name)));
+      drinkBtn.innerHTML = glassIcon(name) +
+        '<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      try { localStorage.setItem("drink", name); } catch (e) {}
+      if (instant) {
+        air = DRINKS[name].air.map(x => x.slice());
+        liquid = DRINKS[name].liquid.map(x => x.slice());
+      }
+      pour();
+      if (reduce) settleAndDraw();
+    }
+
+    /* ---------- water surface ---------- */
+    function surfaceAt(x) {
+      const f = x / spacing, i = Math.floor(f);
+      if (i < 0) return restY + h[0];
+      if (i >= cols - 1) return restY + h[cols - 1];
+      const u = f - i;
+      return restY + h[i] * (1 - u) + h[i + 1] * u;
+    }
+
+    function poke(x, dv) {
+      const i = Math.round(x / spacing);
+      if (i >= 0 && i < cols) v[i] += dv;
+    }
+
+    function stepWater() {
+      const k = 22, damp = 1.6, spread = 0.24;
+      for (let i = 0; i < cols; i++) {
+        v[i] += (-k * h[i] - damp * v[i]) * DT;
+        h[i] += v[i] * DT;
+      }
+      for (let pass = 0; pass < 4; pass++) {
+        for (let j = 0; j < cols; j++) {
+          if (j > 0) v[j - 1] += spread * (h[j] - h[j - 1]) * 4;
+          if (j < cols - 1) v[j + 1] += spread * (h[j] - h[j + 1]) * 4;
+        }
+      }
+      const amp = Math.min(H, 900) * 0.35;
+      v[0] += Math.sin(t * 0.9) * amp * DT;
+      v[cols - 1] -= Math.sin(t * 0.9 + 0.6) * amp * DT;
+      for (let q = 0; q < cols; q++) {
+        const xx = q * spacing / W;
+        v[q] += (Math.sin(xx * 5.5 - t * 1.1) + 0.6 * Math.sin(xx * 9 + t * 0.7)) * SWELL * DT;
+      }
+      if (Math.random() < 0.002) poke(Math.random() * W, (Math.random() - 0.5) * 120);
+    }
+
+    /* ---------- floating bodies ---------- */
+    function stepBody(c) {
+      const s = c.s, half = s / 2;
+      const mass = ICE * s * s, inertia = mass * s * s / 6;
+      const cos = Math.cos(c.a), sin = Math.sin(c.a);
+      const cell = s / K, area = cell * cell;
+      let fx = 0, fy = mass * G, tq = 0, sub = 0;
+
+      for (let i = 0; i < K; i++) {
+        for (let j = 0; j < K; j++) {
+          const lx = -half + (i + 0.5) * cell, ly = -half + (j + 0.5) * cell;
+          const rx = lx * cos - ly * sin, ry = lx * sin + ly * cos;
+          const px = c.x + rx, py = c.y + ry;
+          const depth = py - surfaceAt(px);
+          if (depth > -cell / 2) {
+            const frac = Math.min(1, depth / cell + 0.5);
+            const b = -G * area * frac;
+            fy += b;
+            tq += rx * b;
+            const slope = (surfaceAt(px + 4) - surfaceAt(px - 4)) / 8;
+            fx += -slope * G * area * 0.35 * frac;
+            sub += frac;
+          }
+        }
+      }
+      sub /= K * K;
+      fx += Math.sin(t * 0.11 + s) * mass * 6 * sub;
+
+      if (pointer.grab === c) {
+        const tx = pointer.x - c.gx, ty = pointer.y - c.gy;
+        fx += ((tx - c.x) * 90 - c.vx * 12) * mass;
+        fy += ((ty - c.y) * 90 - c.vy * 12) * mass - mass * G * (1 - sub);
+      }
+
+      c.vx += fx / mass * DT;
+      c.vy += fy / mass * DT;
+      c.w += tq / inertia * DT;
+      c.vx *= 1 - 1.2 * sub * DT;
+      c.vy *= 1 - 4.5 * sub * DT;
+      c.w *= 1 - (3 * sub + 0.2) * DT;
+
+      const oldY = c.y;
+      c.x += c.vx * DT; c.y += c.vy * DT; c.a += c.w * DT;
+
+      const surf = surfaceAt(c.x);
+      if (c.y + half > surf - 4 && c.y - half < surf + 4) {
+        const dy = c.y - oldY;
+        for (let x = c.x - half; x <= c.x + half; x += spacing) poke(x, dy * 2.2);
+        poke(c.x - half - spacing, -c.vx * DT * 4);
+        poke(c.x + half + spacing, c.vx * DT * 4);
+      }
+      if (sub > 0.2 && Math.abs(c.vy) > 260 && Math.random() < 0.3 && bubbles.length < 90) {
+        bubbles.push({ x: c.x + (Math.random() - 0.5) * s, y: c.y + half, r: 1 + Math.random() * 3, vy: -30 });
+      }
+
+      const r = half * 1.2;
+      if (c.x < r) { c.x = r; c.vx = Math.abs(c.vx) * 0.4; }
+      if (c.x > W - r) { c.x = W - r; c.vx = -Math.abs(c.vx) * 0.4; }
+      if (c.y > H - r) { c.y = H - r; c.vy = -Math.abs(c.vy) * 0.3; }
+      if (c.y < -H * 2) { c.y = -H * 2; c.vy = 0; }
+    }
+
+    function collide() {
+      for (let i = 0; i < bodies.length; i++) {
+        for (let j = i + 1; j < bodies.length; j++) {
+          const a = bodies[i], b = bodies[j];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const min = (a.s + b.s) * 0.5 * 1.05;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < min * min && d2 > 0.01) {
+            const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, push = (min - d) / 2;
+            a.x -= nx * push; a.y -= ny * push; b.x += nx * push; b.y += ny * push;
+            const rel = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+            if (rel < 0) {
+              const imp = -rel * 0.6;
+              a.vx -= nx * imp; a.vy -= ny * imp; b.vx += nx * imp; b.vy += ny * imp;
+              a.w += (Math.random() - 0.5) * 0.6; b.w += (Math.random() - 0.5) * 0.6;
+            }
+          }
+        }
       }
     }
-  }
 
-  redraw();
-  function redraw() {
-    window.requestAnimationFrame(redraw);
-    path = path
-        .data(voronoi(vertices), polygon);
-    path.exit().remove();
-    path.enter().append("path")
-        .attr("class", function(d, i) { return "q" + (i % 2) + "-9"; })
-        .attr("d", polygon);
-    path.order();
-    translate();
-  }
+    function stepPointer() {
+      if (pointer.px >= 0 && !pointer.grab) {
+        const dy = pointer.y - pointer.py, dx = pointer.x - pointer.px;
+        if (Math.abs(pointer.y - surfaceAt(pointer.x)) < 40 && (dx || dy)) {
+          poke(pointer.x, dy * 6 + Math.abs(dx) * 1.5);
+        }
+      }
+      pointer.px = pointer.x; pointer.py = pointer.y;
+    }
 
-  function polygon(d) {
-    return "M" + d.join("L") + "Z";
-  }
+    function lerpColors(cur, target, k) {
+      for (let i = 0; i < cur.length; i++)
+        for (let j = 0; j < cur[i].length; j++) cur[i][j] += (target[i][j] - cur[i][j]) * k;
+    }
 
-  function resize() {
-    width = document.body.offsetWidth,
-    height = document.body.scrollHeight;
+    function step() {
+      t += DT;
+      lerpColors(air, DRINKS[drink].air, 0.03);
+      lerpColors(liquid, DRINKS[drink].liquid, 0.03);
+      stepWater();
+      for (const b of bodies) stepBody(b);
+      collide();
+      if (Math.random() < DRINKS[drink].fizz && bubbles.length < 90) {
+        bubbles.push({ x: Math.random() * W, y: H + 10, r: 0.8 + Math.random() * 2.4, vy: -30 - Math.random() * 40 });
+      }
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const bb = bubbles[i];
+        bb.vy = Math.max(bb.vy - 60 * DT, -90 - bb.r * 10);
+        bb.y += bb.vy * DT;
+        bb.x += Math.sin(t * 6 + i) * 0.3;
+        if (bb.y < surfaceAt(bb.x)) bubbles.splice(i, 1);
+      }
+    }
 
-    vertices = d3.range(35).map(function(d) {
-      return [Math.random() * width, Math.random() * height,
-              Math.random() * 1.5, Math.random() * 1.5];
+    /* ---------- drawing ---------- */
+    const rgba = c => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${c.length > 3 ? c[3].toFixed(3) : 1})`;
+
+    function roundRect(x, y, w, hh, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + hh, r);
+      ctx.arcTo(x + w, y + hh, x, y + hh, r);
+      ctx.arcTo(x, y + hh, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawIce(s) {
+      const half = s / 2;
+      const g = ctx.createLinearGradient(-half, -half, half, half);
+      g.addColorStop(0, "rgba(255,255,255,0.95)");
+      g.addColorStop(0.55, "rgba(236,248,255,0.78)");
+      g.addColorStop(1, "rgba(205,232,248,0.85)");
+      roundRect(-half, -half, s, s, s * 0.2);
+      ctx.fillStyle = g; ctx.fill();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(120,180,215,0.55)"; ctx.stroke();
+      roundRect(-half * 0.62, -half * 0.62, s * 0.62, s * 0.62, s * 0.12);
+      ctx.fillStyle = "rgba(255,255,255,0.35)"; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-half * 0.6, -half * 0.75); ctx.lineTo(half * 0.25, -half * 0.75);
+      ctx.lineWidth = Math.max(2, s * 0.06); ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(255,255,255,0.95)"; ctx.stroke();
+    }
+
+    function drawSlice(s, rind, pith, inner, outer, seeds) {
+      const r = s / 2;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fillStyle = rind; ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.86, 0, Math.PI * 2); ctx.fillStyle = pith; ctx.fill();
+      const seg = 9;
+      for (let k = 0; k < seg; k++) {
+        const a0 = k / seg * Math.PI * 2 + 0.06, a1 = (k + 1) / seg * Math.PI * 2 - 0.06;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos((a0 + a1) / 2) * r * 0.1, Math.sin((a0 + a1) / 2) * r * 0.1);
+        ctx.arc(0, 0, r * 0.76, a0, a1);
+        ctx.closePath();
+        const fg = ctx.createRadialGradient(0, 0, r * 0.1, 0, 0, r * 0.76);
+        fg.addColorStop(0, inner); fg.addColorStop(1, outer);
+        ctx.fillStyle = fg; ctx.fill();
+        if (seeds && k % 3 === 0) {
+          const am = (a0 + a1) / 2;
+          ctx.beginPath();
+          ctx.ellipse(Math.cos(am) * r * 0.4, Math.sin(am) * r * 0.4, r * 0.06, r * 0.11, am, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(240,250,220,0.9)"; ctx.fill();
+        }
+      }
+      ctx.beginPath(); ctx.arc(-r * 0.3, -r * 0.35, r * 0.28, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,255,255,0.3)"; ctx.fill();
+    }
+
+    function drawMint(s) {
+      const L = s * 0.6, Wd = s * 0.3;
+      ctx.rotate(0.5);
+      ctx.beginPath();
+      ctx.moveTo(-L, 0);
+      ctx.quadraticCurveTo(0, -Wd * 1.6, L, 0);
+      ctx.quadraticCurveTo(0, Wd * 1.6, -L, 0);
+      const mg = ctx.createLinearGradient(0, -Wd, 0, Wd);
+      mg.addColorStop(0, "#7fd36a"); mg.addColorStop(1, "#2f9a3e");
+      ctx.fillStyle = mg; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-L * 1.15, 0); ctx.lineTo(L * 0.85, 0);
+      ctx.strokeStyle = "rgba(220,255,210,0.8)"; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+
+    function drawBody(c) {
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.a);
+      if (c.kind === "lemon") drawSlice(c.s, "#f2c200", "#fff8d8", "#fff3a0", "#ffd93a", false);
+      else if (c.kind === "cucumber") drawSlice(c.s, "#3f8f3a", "#e6f5c8", "#f4fbe2", "#c9e8a0", true);
+      else if (c.kind === "mint") drawMint(c.s);
+      else drawIce(c.s);
+      ctx.restore();
+    }
+
+    function surfacePath() {
+      ctx.beginPath();
+      ctx.moveTo(0, restY + h[0]);
+      for (let i = 1; i < cols; i++) {
+        const x0 = (i - 1) * spacing, x1 = i * spacing;
+        ctx.quadraticCurveTo(x0, restY + h[i - 1], (x0 + x1) / 2, restY + (h[i - 1] + h[i]) / 2);
+      }
+      ctx.lineTo(W, restY + h[cols - 1]);
+    }
+
+    function draw() {
+      const sky = ctx.createLinearGradient(0, 0, 0, restY);
+      sky.addColorStop(0, rgba(air[0]));
+      sky.addColorStop(1, rgba(air[1]));
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      // warm light from the top corner
+      const sun = ctx.createRadialGradient(W * 0.85, 0, 0, W * 0.85, 0, Math.max(W, H) * 0.5);
+      sun.addColorStop(0, "rgba(255,255,255,0.7)");
+      sun.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = sun;
+      ctx.fillRect(0, 0, W, restY);
+
+      for (const b of bodies) drawBody(b);
+
+      surfacePath();
+      ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+      const wg = ctx.createLinearGradient(0, restY - 30, 0, H);
+      wg.addColorStop(0, rgba(liquid[0]));
+      wg.addColorStop(0.35, rgba(liquid[1]));
+      wg.addColorStop(1, rgba(liquid[2]));
+      ctx.fillStyle = wg;
+      ctx.fill();
+
+      // submerged garnish shows faintly through the drink
+      ctx.globalAlpha = 0.45;
+      for (const b of bodies) drawBody(b);
+      ctx.globalAlpha = 1;
+
+      surfacePath();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(255,255,255,0.85)";
+      ctx.stroke();
+
+      // glass walls
+      const edgeW = Math.max(36, W * 0.05);
+      const lw = ctx.createLinearGradient(0, 0, edgeW, 0);
+      lw.addColorStop(0, "rgba(255,255,255,0)");
+      lw.addColorStop(0.35, "rgba(255,255,255,0.4)");
+      lw.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = lw; ctx.fillRect(0, 0, edgeW, H);
+      const rw = ctx.createLinearGradient(W - edgeW, 0, W, 0);
+      rw.addColorStop(0, "rgba(255,255,255,0)");
+      rw.addColorStop(0.55, "rgba(255,255,255,0.22)");
+      rw.addColorStop(1, "rgba(0,0,0,0.06)");
+      ctx.fillStyle = rw; ctx.fillRect(W - edgeW, 0, edgeW, H);
+
+      ctx.lineWidth = 1;
+      for (const bb of bubbles) {
+        ctx.beginPath(); ctx.arc(bb.x, bb.y, bb.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255,0.18)"; ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.stroke();
+      }
+    }
+
+    /* ---------- loop & input ---------- */
+    let last = 0, acc = 0;
+    function frame(now) {
+      now /= 1000;
+      const dt = Math.min(0.05, last ? now - last : DT);
+      last = now; acc += dt;
+      while (acc >= DT) { stepPointer(); step(); acc -= DT; }
+      draw();
+      requestAnimationFrame(frame);
+    }
+
+    function settleAndDraw() {
+      for (let i = 0; i < 1500; i++) step();
+      air = DRINKS[drink].air.map(x => x.slice());
+      liquid = DRINKS[drink].liquid.map(x => x.slice());
+      for (let j = 0; j < cols; j++) h[j] *= 0.3;
+      draw();
+    }
+
+    function hitBody(x, y) {
+      for (let i = bodies.length - 1; i >= 0; i--) {
+        const c = bodies[i], dx = x - c.x, dy = y - c.y;
+        const cs = Math.cos(-c.a), sn = Math.sin(-c.a);
+        const lx = dx * cs - dy * sn, ly = dx * sn + dy * cs;
+        if (Math.abs(lx) < c.s * 0.6 && Math.abs(ly) < c.s * 0.6) return c;
+      }
+      return null;
+    }
+
+    window.addEventListener("pointermove", e => {
+      pointer.x = e.clientX; pointer.y = e.clientY;
+      if (pointer.px < 0) { pointer.px = pointer.x; pointer.py = pointer.y; }
+      canvas.style.cursor = pointer.grab ? "grabbing" : (hitBody(e.clientX, e.clientY) ? "grab" : "default");
+    });
+    canvas.addEventListener("pointerdown", e => {
+      const c = hitBody(e.clientX, e.clientY);
+      pointer.x = e.clientX; pointer.y = e.clientY;
+      if (c) {
+        pointer.grab = c; c.gx = e.clientX - c.x; c.gy = e.clientY - c.y;
+        canvas.setPointerCapture(e.pointerId);
+      } else if (e.clientY > surfaceAt(e.clientX) - 30) {
+        for (let d = -3; d <= 3; d++) poke(e.clientX + d * spacing, 260 * (1 - Math.abs(d) / 4));
+      }
+    });
+    window.addEventListener("pointerup", () => { pointer.grab = null; });
+    window.addEventListener("pointercancel", () => { pointer.grab = null; });
+
+    function openMenu(open) {
+      picker.classList.toggle("open", open);
+      drinkBtn.setAttribute("aria-expanded", String(open));
+      if (open) (picker.querySelector('[aria-checked="true"]') || picker.querySelector(".drink-menu button")).focus();
+    }
+    drinkBtn.addEventListener("click", e => { e.stopPropagation(); openMenu(!picker.classList.contains("open")); });
+    document.querySelectorAll(".drink-menu button").forEach(b => {
+      b.innerHTML = glassIcon(b.dataset.drink);
+      b.addEventListener("click", () => {
+        if (b.dataset.drink !== drink) setDrink(b.dataset.drink, false);
+        openMenu(false);
+        drinkBtn.focus();
+      });
+    });
+    document.addEventListener("click", e => { if (!picker.contains(e.target)) openMenu(false); });
+    picker.addEventListener("keydown", e => {
+      const items = [...picker.querySelectorAll(".drink-menu button")];
+      const i = items.indexOf(document.activeElement);
+      if (e.key === "Escape") { openMenu(false); drinkBtn.focus(); }
+      else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && picker.classList.contains("open")) {
+        e.preventDefault();
+        const n = items.length;
+        items[((i < 0 ? 0 : i) + (e.key === "ArrowDown" ? 1 : n - 1)) % n].focus();
+      }
     });
 
-    voronoi = d3.geom.voronoi()
-      .clipExtent([[0, 0], [width, height]]);
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { layout(); pour(); if (reduce) settleAndDraw(); }, 120);
+    });
 
-    var elem = document.getElementById("voron");
-    elem.parentElement.removeChild(elem);
-
-    svg = d3.select(".container").insert("svg", ".card")
-      .attr("width", width)
-      .attr("height", height)
-      .attr("id", "voron");
-
-    path = svg.append("g").selectAll("path");
+    let saved = "lemonade";
+    try { saved = localStorage.getItem("drink") || "lemonade"; } catch (e) {}
+    layout();
+    setDrink(saved, true);
+    if (!reduce) requestAnimationFrame(frame);
   }
-
-  function triggerResize(){
-    window.requestAnimationFrame(resize);
-  }
-  window.addEventListener('orientationchange', triggerResize);
-  window.addEventListener('resize', triggerResize);
-</script>
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-  ga('create', 'UA-84928411-1', 'auto');
-  ga('send', 'pageview');
-</script>
+  </script>
+</body>
 </html>
